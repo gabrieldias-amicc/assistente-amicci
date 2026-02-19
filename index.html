@@ -15,11 +15,9 @@
       --text: rgba(255,255,255,.92);
       --muted: rgba(255,255,255,.65);
 
-      /* 🔵 Primária Amicci (turquesa) */
       --primary: #00C6C2;
       --primary-dark: #00A7A3;
 
-      /* 🟣 Secundária Amicci (usar pouco) */
       --accent: #FF5B02;
 
       --bubbleUser:#00C6C2;
@@ -90,7 +88,6 @@
       overflow:hidden;
       flex: 0 0 auto;
     }
-
     .brandLogo img{
       width: 100%;
       height: 100%;
@@ -169,6 +166,33 @@
       transform: translateY(-1px);
       background: rgba(255,255,255,.06);
       border-color: rgba(255,255,255,.16);
+    }
+
+    /* ✅ botão "Limpar conversa" */
+    .actions{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+    }
+    .btnSmall{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: rgba(255,255,255,.88);
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor:pointer;
+      transition: transform .06s ease, background .2s ease, border-color .2s ease;
+      user-select:none;
+    }
+    .btnSmall:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.16);
+    }
+    .btnSmall.danger{
+      background: rgba(255,91,2,.10);
+      border-color: rgba(255,91,2,.28);
     }
 
     .sidebarFooter{
@@ -318,15 +342,166 @@
       .panel{ height: min(720px, 92vh); }
       .bubble{ max-width: 86%; }
     }
+
+    /* 🔐 LOGIN + ANIMAÇÕES */
+    .loginScreen{
+      position: fixed;
+      inset: 0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index: 9999;
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(0,198,194,.22), transparent 60%),
+        radial-gradient(900px 500px at 90% 20%, rgba(0,167,163,.16), transparent 60%),
+        radial-gradient(800px 500px at 50% 100%, rgba(255,91,2,.10), transparent 55%),
+        var(--bg);
+      backdrop-filter: blur(6px);
+      animation: fadeIn .45s ease both;
+    }
+
+    .loginCard{
+      width: min(420px, 92vw);
+      background: rgba(14,39,48,.70);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 28px;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+      text-align:center;
+      backdrop-filter: blur(12px);
+      transform: translateY(8px) scale(.985);
+      opacity: 0;
+      animation: cardIn .55s cubic-bezier(.2,.8,.2,1) .05s both;
+    }
+
+    .loginLogo{
+      width: 120px;
+      height: 70px;
+      margin: 0 auto 6px auto;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px 12px;
+      overflow:hidden;
+    }
+    .loginLogo img{
+      width:100%;
+      height:100%;
+      object-fit: contain;
+      display:block;
+    }
+
+    .loginCard h2{
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: .2px;
+    }
+    .loginCard p{
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .loginCard input{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.92);
+      outline:none;
+      font-size: 14px;
+    }
+    .loginCard input::placeholder{
+      color: rgba(255,255,255,.45);
+    }
+    .loginCard input:focus{
+      border-color: rgba(0,198,194,.45);
+      box-shadow: 0 0 0 4px rgba(0,198,194,.10);
+    }
+
+    .loginCard button{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,198,194,.40);
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #003534;
+      cursor:pointer;
+      font-weight: 900;
+      transition: transform .08s ease, filter .2s ease;
+    }
+    .loginCard button:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+    }
+    .loginCard button:active{
+      transform: translateY(0px) scale(.99);
+    }
+
+    .errorMsg{
+      min-height: 16px;
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    /* saída suave do login */
+    .loginScreen.hide{
+      animation: fadeOut .35s ease both;
+      pointer-events: none;
+    }
+
+    /* entrada suave do app */
+    .app.enter{
+      animation: appIn .45s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    @keyframes fadeIn{ from{ opacity: 0; } to{ opacity: 1; } }
+    @keyframes fadeOut{ from{ opacity: 1; } to{ opacity: 0; } }
+    @keyframes cardIn{
+      from{ opacity: 0; transform: translateY(14px) scale(.98); }
+      to{ opacity: 1; transform: translateY(0px) scale(1); }
+    }
+    @keyframes appIn{
+      from{ opacity: 0; transform: translateY(10px) scale(.99); }
+      to{ opacity: 1; transform: translateY(0px) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .loginScreen, .loginCard, .app.enter{ animation: none !important; }
+    }
   </style>
 </head>
 
 <body>
-  <div class="app">
+
+  <!-- 🔐 TELA DE SENHA -->
+  <div id="loginScreen" class="loginScreen" role="dialog" aria-modal="true" aria-label="Tela de acesso">
+    <div class="loginCard">
+      <div class="loginLogo" aria-label="Logo Amicci">
+        <img src="./logo-amicci.png" alt="Amicci" />
+      </div>
+
+      <h2>Acesso restrito</h2>
+      <p>Digite a senha para acessar o Assistente Amicci</p>
+
+      <input type="password" id="passwordInput" placeholder="Digite a senha" autocomplete="current-password" />
+      <button id="loginBtn" type="button">Entrar</button>
+
+      <div id="errorMsg" class="errorMsg" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- ✅ APP -->
+  <div class="app" id="app" style="display:none;">
     <aside class="sidebar">
       <div class="brand">
         <div class="brandLogo" aria-label="Logo Amicci">
-          <!-- ✅ arquivo local: coloque "logo-amicci.png" na mesma pasta do index.html -->
           <img src="./logo-amicci.png" alt="Amicci" />
         </div>
         <div>
@@ -356,6 +531,11 @@
         <div class="chip" data-q="Bom dia">Bom dia</div>
       </div>
 
+      <!-- ✅ AÇÕES -->
+      <div class="actions">
+        <button class="btnSmall danger" id="clearChatBtn" type="button">Limpar conversa</button>
+      </div>
+
       <div class="sidebarFooter">
         © Amicci • Assistente interna (MVP)
       </div>
@@ -380,12 +560,26 @@
   </div>
 
   <script>
+    // 🔐 SENHA (proteção leve front-end)
+    const CORRECT_PASSWORD = "Amicci2026";
+
+    // ✅ Persistência: não pedir senha de novo enquanto a aba estiver aberta
+    // Troque para localStorage se quiser manter mesmo após fechar o navegador.
+    const AUTH_KEY = "amicci_auth_ok_session";
+
     // ✅ Troque pela PRODUCTION URL do seu webhook
     const WEBHOOK_URL = "https://deia-amicci.app.n8n.cloud/webhook/onboarding-ia";
 
-    const input = document.getElementById("input");
+    const app = document.getElementById("app");
+    const loginScreen = document.getElementById("loginScreen");
+    const passwordInput = document.getElementById("passwordInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
     const messages = document.getElementById("messages");
+    const input = document.getElementById("input");
     const sendBtn = document.getElementById("send");
+    const clearChatBtn = document.getElementById("clearChatBtn");
 
     function nowTime() {
       const d = new Date();
@@ -436,6 +630,56 @@
       if (!last) return;
       const typing = last.querySelector(".typing");
       if (typing) messages.removeChild(last);
+    }
+
+    function showApp() {
+      // fecha login com animação
+      loginScreen.classList.add("hide");
+      setTimeout(() => {
+        loginScreen.style.display = "none";
+        app.style.display = "grid";
+        app.classList.add("enter");
+
+        input.focus();
+
+        // mensagem inicial (só 1 vez)
+        if (!messages.hasChildNodes()) {
+          addBubble("Olá! Como posso ajudar?", "bot");
+        }
+      }, 330);
+    }
+
+    function checkPassword(){
+      const typed = (passwordInput.value || "").trim();
+      if (typed === CORRECT_PASSWORD){
+        errorMsg.textContent = "";
+        sessionStorage.setItem(AUTH_KEY, "1"); // ✅ salva sessão
+        showApp();
+      } else {
+        errorMsg.textContent = "Senha incorreta. Tente novamente.";
+        passwordInput.focus();
+        passwordInput.select();
+      }
+    }
+
+    // ✅ Auto-login se já validou nesta sessão
+    if (sessionStorage.getItem(AUTH_KEY) === "1") {
+      // não anima o card entrando, só libera
+      loginScreen.style.display = "none";
+      app.style.display = "grid";
+      app.classList.add("enter");
+      // inicializa com mensagem
+      addBubble("Olá! Como posso ajudar?", "bot");
+      setTimeout(() => input.focus(), 80);
+    } else {
+      // fluxo normal do login
+      loginBtn.addEventListener("click", checkPassword);
+      passwordInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") checkPassword();
+      });
+      window.addEventListener("load", () => {
+        setTimeout(() => passwordInput.focus(), 80);
+      });
     }
 
     async function sendMessage(textFromChip) {
@@ -489,7 +733,16 @@
       chip.addEventListener("click", () => sendMessage(chip.getAttribute("data-q")));
     });
 
-    addBubble("Olá! Como posso ajudar?", "bot");
+    // ✅ 5) Limpar conversa
+    clearChatBtn.addEventListener("click", () => {
+      // confirma (leve)
+      const ok = confirm("Deseja limpar toda a conversa?");
+      if (!ok) return;
+
+      messages.innerHTML = "";
+      addBubble("Conversa limpa. Como posso ajudar agora?", "bot");
+      input.focus();
+    });
   </script>
 </body>
 </html>
